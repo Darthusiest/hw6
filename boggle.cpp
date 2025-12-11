@@ -95,5 +95,33 @@ bool boggleHelper(const std::set<std::string>& dict, const std::set<std::string>
 								   std::string word, std::set<std::string>& result, unsigned int r, unsigned int c, int dr, int dc)
 {
 //add your solution here!
+// r = row
+//c = col
+//dr = search direction
+//dc = search direction 
+//use then to set r & c as you recurse to nxt position
 
+if ( r >= board.size() || c >= board[0].size()) return false;
+
+char ch = board[r][c];
+word.push_back(ch);
+
+bool isprefix = prefix.find(word) != prefix.end();
+bool isword = dict.find(word) != dict.end();
+
+if (!isprefix && !isword){
+	return false;
+}
+
+bool found = boggleHelper(dict, prefix, board, word, result, r + dr, c + dc, dr, dc);
+
+if(found) return true;
+
+if(isword){
+	result.insert(word);
+	return true;
+}
+
+
+	return false;
 }
